@@ -1,0 +1,25 @@
+-- Student Study Planner: IndexedDB schema
+-- Database: StudyPlannerDB | Version: 1
+--
+-- Object store: plans
+-- Primary key: id (string UUID)
+-- Fields:
+--   id       TEXT PRIMARY KEY
+--   subject  TEXT NOT NULL
+--   task     TEXT NOT NULL
+--   type     TEXT NOT NULL
+--   priority TEXT NOT NULL CHECK (priority IN ('High','Medium','Low'))
+--   date     TEXT NOT NULL  -- YYYY-MM-DD
+--   time     TEXT NOT NULL  -- HH:MM
+--   endTime  TEXT NOT NULL  -- HH:MM
+--   status   TEXT NOT NULL CHECK (status IN ('Pending','In Progress','Completed'))
+--
+-- Object store: settings
+-- Primary key: key (string)
+-- Record:
+--   { key: 'reminders', value: { enabled: BOOLEAN, minutes: INTEGER } }
+--
+-- Recurring study sessions are stored as individual plan records.
+-- Dashboard statistics are calculated from plans and are not duplicated.
+-- This is a browser-local database: each browser/device has its own data.
+-- It does not provide accounts, cross-device sync, or a hosted server database.
